@@ -152,25 +152,18 @@ ESM imports: I learned that this project's import paths use .js extensions even 
 
   Lesson: next time, fill in at least the parts I know (what, why, how I tested) before asking.
 
-
- 
 ## Day 6: Nest module from memory, NeetCode, curl -v (2026-10-25 to 2026-10-26)
 
 I forgot using constructor for reading services.
- 
+
 - [ ] I didn't remember how Drizzle returns one row. `select ... where` returns an ARRAY,
-  so I had to take `[0]` (or destructure `const [gym] = ...`).
-  Lesson: Drizzle select is always a list. An empty list means "not found", which means throw NotFoundException.
+      so I had to take `[0]` (or destructure `const [gym] = ...`).
+      Lesson: Drizzle select is always a list. An empty list means "not found", which means throw NotFoundException.
 - [ ] `insert` didn't return the new row until I added `.returning()`.
 - [ ] `GET /gyms/not-a-uuid` returned 500, not 400.
-  Lesson: my error filter only handles 404. Every other HttpException becomes 500. Fix this in Week 3.
+      Lesson: my error filter only handles 404. Every other HttpException becomes 500. Fix this in Week 3.
 - [ ] curl -v: I mixed up which lines were TCP and which were TLS.
-  Lesson: "Connected to" = TCP done. "TLS handshake" / "SSL connection using" = TLS.
-
-
-
-
-
+      Lesson: "Connected to" = TCP done. "TLS handshake" / "SSL connection using" = TLS.
 
 ## Week 3, Day 1: vague ticket, PO questions, stories, threat model (2026-10-28 to 2026-10-30)
 
@@ -197,3 +190,28 @@ I forgot using constructor for reading services.
   Lesson: work in the real files in the repo from the start.
 - When I felt time pressure, I asked "complete it for me" (A4, A5, threat rows).
   Lesson: the goal is learning, not finishing. Stop for the day, or ask and then explain it back.
+
+  ## Gyms and roles, Week 4 Day 1 (2026-12-09 to 12-14)
+
+- My goal sentence only said "owners never see another gym's data". I forgot roles and people in two gyms.
+  Fix: a goal names every person (owner, coach, client) and the one rule that must never break.
+- I said "I don't have idea" for the PO questions without trying.
+  Fix: go person by person and ask only what the PO must decide. Make one guess first.
+- Permission table: I gave the coach "own" on creating session types. Session types are owner only (PO answer 4).
+  I made the same mistake again in issue #51. Fix: read the PO answer before filling a cell.
+- Permission table: I gave clients "yes" on see bookings and cancel, and swapped the "Book" row.
+  Fix: a client only ever touches their own things, so "own", not "yes".
+- 403 vs 404: I said 403 for Ivan asking for Sara's gym data (rows 1 and 5).
+  Fix: 403 = member, wrong role. 404 = not a member, or the thing is another gym's. 403 would leak that it exists.
+- Invitations: I wrote user.gym, user.id and last_used.
+  Fix: columns belong to this row: gym_id, invited_by. An invite is used once: used_at.
+- Audit log: I wrote "report" and forgot which thing was changed.
+  Fix: actor_id, action (session_type.updated), target_id, gym_id, created_at.
+- I put the audit log before session types and invites.
+  Fix: ask "can I test this today?" Build the door before the camera.
+- Acceptance criteria: my "then" was the next screen, and I wrote "a user" and "role".
+  Fix: Given one real role, When one call, Then what the function returns.
+- I said @CurrentUser() is the layer around me().
+  Fix: AuthGuard is the layer (it blocks with 401). @CurrentUser() only hands over the user.
+- I said @UseGuards is the Decorator pattern.
+  Fix: the @ line is only a label. Nest reads it and builds the wrapper.

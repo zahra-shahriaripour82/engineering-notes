@@ -163,8 +163,6 @@ Lesson: Don't memorize SQL as isolated commands. Think in patterns: connect tabl
   - Reject an excessively long ID and generate a replacement.
 - Learned how to test response headers and error response bodies.
 
-
-
 2026-10-24 (Week 2, Day 5)
 
 - A new machine = clone + install + .env + database + migrate. Code is in git; secrets and data are not.
@@ -186,10 +184,6 @@ Lesson: Don't memorize SQL as isolated commands. Think in patterns: connect tabl
 - Errors have names (EROFS, EBADDEVENGINES). The name is the first clue: search it before guessing.
 - Free Render services sleep. The first request after a while is slow (cold start).
 - Hardest part: CI
-
-
-
-
 
 2026-10-26 (Week 2, Day 6)
 
@@ -214,8 +208,6 @@ Lesson: Don't memorize SQL as isolated commands. Think in patterns: connect tabl
   from the start. A second run makes DNS faster because of caching.
 - Hardest part: curl
 
-
-
 ### 2026-10-30 (Week 3, Day 1)
 
 - A vague ticket describes a pain, not a solution. My job: separate facts from guesses,
@@ -235,4 +227,22 @@ Lesson: Don't memorize SQL as isolated commands. Think in patterns: connect tabl
   store a hash of the session ID in the DB, and limit damage with idle timeout + "log out everywhere".
   Server sessions (ADR-003) can be deleted at once.
 - Roles answer "what may this user do?" (Week 4). Sessions answer "is this really the user?" (this week).
-- Hardest part: ______
+
+# 2026-11-7 (Week 3 , day 1)
+
+- Passwords are guessable, so we slow guesses down with argon2. The token has 2^256 possibilities, so guessing is impossible anyway, and fast sha256 is enough.
+
+### 2026-12-14 (Week 4, Day 1: gyms and roles)
+
+- Multi-tenant = one app, many gyms, and no gym ever sees another gym's **data**.
+- One account, many gyms: the role lives in **memberships** (user + gym + role), not on the user (Lena is a coach at two gyms).
+- Permissions have 3 answers: yes, no, and **own** ("yes, but only my things"). The bugs hide in the **own** cells.
+- 403 = I'm in the gym, but my **role** can't do this. 404 = I'm not a member, or the thing belongs to **another gym**. A 403 would tell an attacker the gym **exists**.
+- Classic bug: a missing **gym** filter (gym_id), e.g. /gyms/iron-gym/bookings/<Sara's booking id>.
+- Invitations: store a **hash** of the token, never the raw one. used_at is a stamp (the link works **once**); expires_at is a moment, not "7 days".
+- Audit log: who (actor_id), what (**action**), which thing (**target_id**), which gym, when. Rows are only **added**, never edited.
+- GitHub numbers issues and PRs **together** (one count). Build order = what must **exist** first. An issue I can't **test** today goes later (audit log after session types).
+- Acceptance criteria: Given / When / Then, with one real role and one action, and "then" = what the function **returns**.
+- Strategy: one job, different ways, the same **shape**, and the caller chooses (sort(byPrice); guards with canActivate).
+- Decorator: **wrap** something in a layer that adds behavior without changing the original (withAuth(Page); AuthGuard around me()).
+- A TypeScript @decorator is only a **sticky note** (a label, metadata). Nest reads it and builds the wrapper. Same name, different thing.

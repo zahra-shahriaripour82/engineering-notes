@@ -48,15 +48,15 @@
 | 10-24 | Part B: API on Render (2 build errors) | 45m | 50m | EROFS, EBADDEVENGINES |
 | 10-24 | Part B: website on Render instead of Vercel | 20m | 15m | no GitHub login |
 | 10-24 | README + chore/deploy PR description | 15m | 20m | AI-on |
-| 10-24 | Part C: what happens when I open coachslot | 1h | 1h|  |
+| 10-24 | Part C: what happens when I open coachslot | 1h | 1h| |
 
 | 10-25 | GymsModule from memory (closed book) | 1.5h | 2h|
-| 10-25 | GymsModule: curl by hand + e2e test | 0.5h | 45m | 
+| 10-25 | GymsModule: curl by hand + e2e test | 0.5h | 45m |
 
-| 10-26 | NeetCode: Contains Duplicate | 20m | 20min | 
-| 10-26 | NeetCode: Valid Anagram | 20m | 20min | 
-| 10-26 | NeetCode: Two Sum | 20m | 20min| 
-| 10-26 | curl -v lab: labels + timings | 45m | 1h| 
+| 10-26 | NeetCode: Contains Duplicate | 20m | 20min |
+| 10-26 | NeetCode: Valid Anagram | 20m | 20min |
+| 10-26 | NeetCode: Two Sum | 20m | 20min|
+| 10-26 | curl -v lab: labels + timings | 45m | 1h|
 | 10-26 | curl -v write-up | 15m | 15min|
 
 | 10-28 | Create the CS-2 issue | 10m | ~15m | - |
@@ -67,4 +67,14 @@
 | 10-30 | A6 too many wrong passwords | 15m | ~10m | wrote it myself 👍 |
 | 10-30 | Threat model rows 1-4 | 45m | ~45m | rows 2-4 finished with Claude |
 | 10-30 | Commit, push, PR #25 | 10m | ~30m | files were only in chat |
-| 10-__ | OWASP Password Storage reading + 5 answers | 1h | ? | - |
+| 10-\_\_ | OWASP Password Storage reading + 5 answers | 1h | ? | - |
+
+// There is a gap , cause I forgot to put my engineer notes here.
+
+| 12-09 | Gyms: ticket CS-3 + 5 PO questions | 35m | 1h20min |
+| 12-09 | Gyms: permission table | 30m | 11min |
+| 12-13 | Gyms: 403 vs 404 cross-gym plan | 20m | 5min |
+| 12-13 | Gyms: URLs + invitations/audit log tables | 30m | 50min |
+| 12-13/14 | Gyms: GitHub issues #50–#57 | 30m | 1h40min |
+| 12-14 | Strategy + Decorator (refactoring.guru) | 30m | 1h |
+| 12-14 | Patterns in our code (guards, @UseGuards) | 15m | 17min |
